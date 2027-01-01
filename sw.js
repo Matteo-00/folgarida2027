@@ -1,5 +1,5 @@
 // Prima la rete, poi la copia salvata: la mappa si apre anche senza campo.
-const C='folgarida-1',F=['./','index.html','style.css','app.js','data.js','manifest.webmanifest','icon.svg','icon-180.png','icon-512.png',...['barlow-latin-400','barlow-latin-500','barlow-latin-600','barlow-condensed-latin-600','barlow-condensed-latin-700'].map(f=>`fonts/${f}-normal.woff2`)];
+const C='folgarida-2',F=['./','index.html','style.css','app.js','data.js','manifest.webmanifest','icon.svg','icon-180.png','icon-512.png',...['barlow-latin-400','barlow-latin-500','barlow-latin-600','barlow-condensed-latin-600','barlow-condensed-latin-700'].map(f=>`fonts/${f}-normal.woff2`)];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('folgarida-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;
